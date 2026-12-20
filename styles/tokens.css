@@ -1,0 +1,86 @@
+/* Perkwise design tokens v2 ("black and lavender")
+   Source of truth: design/PERKWISE-DESIGN-SPEC.md
+   Contrast ratios (WCAG 2.x) are noted against #000000 unless stated.
+   No gold, yellow, navy, green or red belongs in Perkwise. */
+
+@font-face{
+  font-family:'DM Sans';
+  /* local copy of DM Sans (OFL), variable weight, latin subset */
+  src:url('../assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight:100 1000;font-style:normal;font-display:block;
+}
+
+:root{
+  color-scheme:dark;
+
+  /* Canvas and surfaces (depth comes from this ladder, never from shadows) */
+  --bg:#000000;
+  --surface-1:#0E0E10;        /* cards, only when needed */
+  --surface-2:#16161A;        /* sheet, composer, user bubble, toast */
+  --surface-3:#202025;        /* pressed rows, chips, segmented track, icon tiles */
+  --hairline:rgba(255,255,255,.08);
+  --hairline-strong:rgba(255,255,255,.14);
+  --scrim:rgba(0,0,0,.60);
+
+  /* Text */
+  --text:#FFFFFF;             /* 21.00 */
+  --text-2:#A1A1A8;           /* 8.18 on bg, 7.03 on surface-2 */
+  --text-3:#7C7C84;           /* 5.07 on bg, 4.66 on surface-1; not on surface-2 */
+  --text-disabled:#4A4A50;    /* disabled only */
+
+  /* Accent: Perk Lavender */
+  --accent:#BC8CFF;           /* 8.33 on bg, 7.16 on surface-2; black text on it 8.33 */
+  --accent-bright:#CBA6FF;    /* 10.44 */
+  --accent-pressed:#A57AF2;   /* black text on it 6.67 */
+  --accent-dim:rgba(188,140,255,.55);
+  --accent-tint:rgba(188,140,255,.12);        /* = #17111F on black; accent text on it 7.33 */
+  --accent-tint-strong:rgba(188,140,255,.24); /* = #2D223D on black */
+  --accent-glow:0 0 24px rgba(188,140,255,.35);
+  --on-accent:#000000;
+
+  /* Meaning: money you're leaving */
+  --loss:#FF8A70;             /* coral, 9.12 on bg, 7.84 on surface-2 */
+  --loss-tint:rgba(255,138,112,.12);          /* = #1F110D; coral text on it 7.97 */
+
+  /* Type */
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-serif:'Instrument Serif',Georgia,serif; /* video and deck only */
+  /* size / line-height / weight / tracking */
+  --t-hero-xl:700 48px/52px var(--font);   --ls-hero-xl:-0.03em;
+  --t-hero-lg:700 40px/44px var(--font);   --ls-hero-lg:-0.025em;
+  --t-title:700 28px/32px var(--font);     --ls-title:-0.02em;
+  --t-sheet-title:700 24px/28px var(--font); --ls-sheet-title:-0.015em;
+  --t-card-title:650 19px/24px var(--font);  --ls-card-title:-0.01em;
+  --t-body-lg:450 17px/24px var(--font);
+  --t-body:450 15px/21px var(--font);
+  --t-label:500 13px/18px var(--font);
+  --t-micro:600 11px/14px var(--font);     --ls-micro:0.04em;  /* calendar weekday letters only (section labels are sentence case) */
+  --t-fine:450 12px/16px var(--font);
+  --t-num-row:600 15px/21px var(--font);
+
+  /* Layout */
+  --frame-w:390px; --frame-h:844px;
+  --safe-top:47px; --safe-bottom:34px;
+  --margin:20px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-14:56px;
+  --r-pill:999px; --r-card:20px; --r-sheet:28px; --r-tile:12px; --r-bubble:20px;
+  --header-h:52px; --tabbar-h:56px;
+  --btn-h:56px; --btn-h-card:52px; --row-h:64px; --chip-h:36px; --tap-min:44px;
+  --chart-h:176px; --chart-stroke:2.5px;
+
+  /* Motion (calm: 200 to 400 ms) */
+  --dur-press:120ms; --dur-fast:200ms; --dur-base:280ms; --dur-slow:400ms; --nav-ms:340ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-sheet:cubic-bezier(.32,.72,0,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+}
+
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+
+/* DM Sans has NO tabular figures (verified): left-align big numbers,
+   right-align list amounts, give tickers a min-width. */
+.hero-num{font:var(--t-hero-xl);letter-spacing:var(--ls-hero-xl);text-align:left;display:inline-block}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

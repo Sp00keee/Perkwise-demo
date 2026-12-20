@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  Perkwise prototype v2 ("black and lavender").
+  This file is only the shell: the phone frame, header, tab bar, composer,
+  sheet and toast containers.
+  Header: wordmark, Employee/Employer switch, notifications bell, account avatar (JR, or CF in Employer view).
+  When the hero number scrolls away, it shows small in the header (#peek). Pushed detail screens hide this
+  header and use their own pinned nav bar (back, title), like a native pushed screen.
+  Screens are drawn by js/app.js, every one from the same template (label, big number, change line,
+  chart from js/chart.js, range chips, one action, hairline sections).
+  Open by double-clicking (file://) or serve the folder. See README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Perkwise">
+<meta name="application-name" content="Perkwise">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Perkwise prototype. An AI benefits coach: free for you, paid by your employer. All names and numbers are sample data.">
+<title>Perkwise</title>
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="icon" href="assets/perkwise-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div class="stage">
+  <div class="device">
+    <div class="app" id="app">
+
+      <!-- Fake iPhone status bar: only shown inside the desktop phone frame -->
+      <div class="sbar" aria-hidden="true">
+        <span class="sbar-time">9:41</span><span class="island"></span>
+        <span class="sbar-ind">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+          <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 7a6.4 6.4 0 0 1 9 0l1.5-1.5a8.5 8.5 0 0 0-12 0zM.5 4a10.6 10.6 0 0 1 15 0L16.9 2.6a12.6 12.6 0 0 0-17.8 0z" fill="#fff"/></svg>
+          <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".4"/></svg>
+        </span>
+      </div>
+
+      <!-- Header: wordmark (tap = Home, press and hold = Start over), Employee/Employer switch, bell, account avatar -->
+      <header class="top">
+        <button type="button" class="logo" id="logo" aria-label="Perkwise home. Press and hold to start over.">
+          <img src="assets/perkwise-wordmark-white.svg" alt="" width="92" height="22" draggable="false">
+        </button>
+        <!-- Collapsing header: once the hero number scrolls under the header, it shows here, small (app.js syncPeek) -->
+        <span class="peek" id="peek" aria-hidden="true"></span>
+        <span class="spacer"></span>
+        <div class="seg" role="group" aria-label="Whose view">
+          <button type="button" id="v-me" data-act="view" data-arg="me" aria-pressed="true">Employee</button>
+          <button type="button" id="v-co" data-act="view" data-arg="co" aria-pressed="false">Employer</button>
+        </div>
+        <button type="button" class="icon-btn bell" id="bell" data-act="notifs" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+          <span class="bell-dot" id="bell-dot"></span>
+        </button>
+        <!-- Account avatar: opens the account sheet with Start over (id kept as #more for tests and the video) -->
+        <button type="button" class="icon-btn more" id="more" data-act="menu" aria-label="Account and start over">
+          <span class="me-avatar" aria-hidden="true">JR</span>
+        </button>
+      </header>
+
+      <!-- The current screen (Home, Benefits, Budget, Coach, Employer, or a pushed detail) -->
+      <main class="screen" id="screen" tabindex="-1"></main>
+
+      <!-- Coach composer: only visible on the Coach tab -->
+      <div class="composer is-empty" id="composer" hidden>
+        <div class="qchips" id="qchips"></div>
+        <form class="inrow" id="askform" autocomplete="off">
+          <input id="ask" type="text" enterkeyhint="send" maxlength="280" placeholder="Ask about your money or benefits" aria-label="Ask the Perkwise coach">
+          <button class="send" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </form>
+        <p class="disc">Perkwise explains your options. It isn't financial advice.</p>
+      </div>
+
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+      <div class="homebar" id="homebar" aria-hidden="true"><i></i></div>
+
+      <div class="sheet" id="sheet" aria-hidden="true">
+        <div class="scrim"></div>
+        <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="frame-caption">Perkwise prototype · sample data</p>
+</div>
+
+<!-- Classic scripts, in order (no build step, works from file://) -->
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
